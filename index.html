@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>MK Aplicativos v12 — Links, downloads e gerador</title>
+<title>MK Aplicativos v13 — Links, downloads e gerador</title>
 <meta name="description" content="Todos os sistemas da MK num lugar só: buscar no GitHub, cadastrar manualmente, baixar direto e criar APK Android, instalador Windows e iPhone instalável a partir de um link.">
 <meta name="theme-color" content="#000000">
 <link rel="manifest" href="manifest.json">
@@ -167,7 +167,7 @@ try{obs=new MutationObserver(function(){tentar()});
 <header>
   <img class="logo" src="icons/icon-192.png" alt="MK">
   <h1>MK Aplicativos</h1>
-  <span class="selo">v12</span>
+  <span class="selo">v13</span>
   <div class="sp"></div>
   <button class="btn-ghost" id="btnTutorial" type="button">▶ Aprenda comigo</button>
   <button class="btn-ouro" id="btnAdmin" type="button">🔐 Administrador</button>
@@ -431,18 +431,50 @@ async function subirServidor(){
   if (!r.ok) throw new Error("servidor " + r.status);
   localStorage.removeItem(LS_PENDENTE);
 }
-async function sincronizar(mostrar){
+var sincronizandoAgora = false;
+async function baixarTravasCentral(){
+  /* Estado vivo das travas: app travado na Central ganha selo e perde o
+     botao de baixar/abrir aqui, sem recarregar. MA Viana continua travado
+     e oculto na pagina publica (ativo=false nao e mexido). */
   try {
+    var r = await fetch(SUPABASE_URL + "/rest/v1/sistemas?select=codigo,travado", { headers: sbH(), cache: "no-store" });
+    if (!r.ok) return false;
+    var rows = await r.json();
+    var mapa = {};
+    (rows || []).forEach(function(x){ mapa[x.codigo] = x.travado === true; });
+    var mudou = false;
+    dados.apps.forEach(function(app){
+      var cod = app.origem && app.origem.centralCodigo;
+      if (cod && Object.prototype.hasOwnProperty.call(mapa, cod)) {
+        if (!app.origem) app.origem = {};
+        if (app.origem.travadoCentral !== mapa[cod]) { app.origem.travadoCentral = mapa[cod]; mudou = true; }
+      }
+    });
+    return mudou;
+  } catch (e) { return false; }
+}
+async function sincronizar(mostrar){
+  if (sincronizandoAgora) return;
+  sincronizandoAgora = true;
+  try {
+    var antes = JSON.stringify(dados);
     var remoto = await baixarServidor();
     if (remoto) dados = mesclar(dados, remoto);
-    salvarLocal(); render();
-    if (admin || localStorage.getItem(LS_PENDENTE)) await subirServidor();
-    $("syncStatus").textContent = "✅ Sincronizado com o servidor";
+    var travasMudaram = await baixarTravasCentral();
+    salvarLocal();
+    /* So redesenha se algo mudou: QR aberto e rolagem nao sao derrubados
+       pelo polling quando nada mudou no servidor. */
+    if (travasMudaram || JSON.stringify(dados) !== antes) render();
+    if (!remoto || localStorage.getItem(LS_PENDENTE)) await subirServidor();
+    $("syncStatus").textContent = "✅ Sincronizado " + new Date().toLocaleTimeString("pt-BR") +
+      (localStorage.getItem(LS_PENDENTE) ? " · pendente neste aparelho" : "");
     if (mostrar) toast("✅ Sincronizado");
   } catch (e) {
-    $("syncStatus").textContent = "📴 Sem internet — guardado neste aparelho, sobe quando voltar";
+    $("syncStatus").textContent = "📴 Sem internet — guardado neste aparelho, sobe quando voltar" +
+      (localStorage.getItem(LS_PENDENTE) ? " · pendente" : "");
     if (mostrar) toast("📴 Sem internet: fica guardado e sincroniza depois");
   }
+  sincronizandoAgora = false;
 }
 function marcarPendenteESincronizar(){
   salvarLocal(); localStorage.setItem(LS_PENDENTE, "1"); render(); sincronizar(false);
@@ -494,13 +526,15 @@ function render(){
         '<button type="button" data-excluir="' + esc(app.id) + '">🗑️ Excluir</button></div>' +
         (app.ativo === false ? '<span class="versao">🙈 Oculto na página pública</span>' : "")
       : "";
+    var travadoCentral = !!(app.origem && app.origem.travadoCentral);
     return '<article class="card' + (app.dest ? " dest" : "") + '">' +
       '<div class="topo"><div class="icone">' + icone + '</div><div>' +
       '<div class="nome">' + (app.dest ? "⭐ " : "") + esc(app.nome) + '</div>' +
       (app.versao ? '<div class="versao">Versão ' + esc(app.versao) + '</div>' : "") +
+      (travadoCentral ? '<div class="versao">🔒 Travado na Central</div>' : "") +
       '</div></div>' +
       '<p class="desc">' + esc(app.desc || "") + '</p>' +
-      botaoPrincipal(app) +
+      (travadoCentral ? '<span class="dl dl-off">🔒 Travado na Central</span>' : botaoPrincipal(app)) +
       '<div class="alt">' + alt + '</div>' +
       '<div class="qrbox" id="qr-' + esc(app.id) + '"><div class="qr"></div><p>' + esc(linkPaginaApp(app)) + '</p></div>' +
       adm + '</article>';
@@ -1074,12 +1108,49 @@ if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(
 })();
 (function(){function mostrar(criar){document.getElementById("abaApps").style.display=criar?"none":"";document.getElementById("abaCriar").style.display=criar?"":"none";document.getElementById("abaAppsBtn").classList.toggle("on",!criar);document.getElementById("abaCriarBtn").classList.toggle("on",criar);if(location.hash!==(criar?"#criar":"#aplicativos"))history.replaceState(null,"",criar?"#criar":"#aplicativos")}document.getElementById("abaAppsBtn").onclick=function(){mostrar(false)};document.getElementById("abaCriarBtn").onclick=function(){mostrar(true)};var b=document.getElementById("btnCriarApp");if(b)b.onclick=function(){mostrar(true);window.scrollTo({top:0,behavior:"smooth"})};if(location.hash==="#criar")mostrar(true);})();
 </script>
-<script>/* Trava da Central: lê sistemas.travado codigo mk-links; offline usa último estado; só o administrador libera na Central */
-(function(){var SB_URL="https://pxgseazqbdsiqinrosio.supabase.co",SB_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InB4Z3NlYXpxYmRzaXFpbnJvc2lvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY5MTMwNzksImV4cCI6MjExMjQ4OTA3OX0.D00byY4-gl_cq_DErYjOj2E335kQTkjDSz4e8VXgTPo";
+<script>/* Trava da Central em tempo real: le sistemas.travado codigo mk-links
+   a cada 4s com a tela visivel + foco/visibility/pageshow/online; offline
+   usa o ultimo estado; so o administrador libera na Central. */
+(function(){var SB_URL="https://pxgseazqbdsiqinrosio.supabase.co",SB_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InB4Z3NlYXpxYmRzaXFpbnJvc2lvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY5MTMwNzksImV4cCI6MjExMjQ4OTA3OX0.D00byY4-gl_cq_DErYjOj2E335kQTkjDSz4e8VXgTPo",ocupado=false,agendado=null;
 function mostra(){if(document.getElementById("travaCentral"))return;var d=document.createElement("div");d.id="travaCentral";d.style.cssText="position:fixed;inset:0;background:#111;color:#fff;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:24px;font-family:sans-serif";d.innerHTML="<div style='font-size:54px'>⛔</div><b style='font-size:22px'>Sistema travado</b><span>O administrador travou o MK Aplicativos na Central.<br>Ninguém consegue abrir até ele destravar.</span>";document.body.appendChild(d);}
+function esconde(){var d=document.getElementById("travaCentral");if(d)d.remove();}
 try{if(localStorage.getItem("mk-links-travado")==="1")mostra();}catch(e){}
-fetch(SB_URL+"/rest/v1/sistemas?codigo=eq.mk-links&select=travado",{headers:{apikey:SB_KEY,Authorization:"Bearer "+SB_KEY}}).then(function(r){return r.json();}).then(function(a){var t=!!(a&&a[0]&&a[0].travado);try{localStorage.setItem("mk-links-travado",t?"1":"0");}catch(e){}if(t)mostra();else{var d=document.getElementById("travaCentral");if(d)d.remove();}}).catch(function(){});})();</script>
+function ciclo(){
+  if(ocupado||document.visibilityState==="hidden")return;ocupado=true;
+  fetch(SB_URL+"/rest/v1/sistemas?codigo=eq.mk-links&select=travado",{headers:{apikey:SB_KEY,Authorization:"Bearer "+SB_KEY},cache:"no-store"})
+  .then(function(r){if(!r.ok)throw new Error("http "+r.status);return r.json()})
+  .then(function(a){var t=!!(a&&a[0]&&a[0].travado);try{localStorage.setItem("mk-links-travado",t?"1":"0");}catch(e){}if(t)mostra();else esconde();})
+  .catch(function(){})
+  .then(function(){ocupado=false;});
+}
+function agora(){if(agendado)clearTimeout(agendado);agendado=setTimeout(ciclo,250)}
+setInterval(ciclo,4000);ciclo();
+window.addEventListener("focus",agora);
+window.addEventListener("pageshow",agora);
+window.addEventListener("online",agora);
+document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")agora()});
+})();</script>
 <script>window.MK_FACE_AUTH={system:"mk-links",systemName:"MK Aplicativos",alwaysShow:true}</script>
 <script src="mk-face-auth.js" defer></script>
+
+<script>/* ===== TEMPO REAL v13: lista de aplicativos sem recarregar ===== */
+(function(){
+"use strict";
+var agendado=null;
+function ciclo(){
+  if(document.visibilityState==="hidden")return;
+  /* Modal aberto (formulario/GitHub/login): nao redesenhar por baixo;
+     a conferencia acontece no proximo ciclo apos fechar. */
+  if(document.querySelector(".modal.aberto"))return;
+  if(typeof sincronizar==="function")sincronizar(false);
+}
+function agora(){if(agendado)clearTimeout(agendado);agendado=setTimeout(ciclo,250)}
+setInterval(ciclo,4000);
+window.addEventListener("focus",agora);
+window.addEventListener("pageshow",agora);
+window.addEventListener("online",agora);
+document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")agora()});
+})();
+</script>
 </body>
 </html>
