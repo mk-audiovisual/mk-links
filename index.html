@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>MK Links e Aplicativos v2 — MK Audiovisual</title>
-<meta name="description" content="Links oficiais de download dos aplicativos da MK Audiovisual para Android e iPhone.">
+<title>MK Links e Aplicativos v3 — MK Audiovisual</title>
+<meta name="description" content="Links oficiais para baixar direto os aplicativos da MK Audiovisual para Android, Windows e iPhone.">
 <meta name="theme-color" content="#000000">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icons/icon-192.png">
@@ -39,7 +39,8 @@ main{max-width:980px;margin:0 auto;padding:18px 14px 90px}
 .nome{font-size:18px;font-weight:800}
 .versao{color:var(--mut);font-size:12px}
 .desc{color:var(--mut);font-size:14px;line-height:1.45;flex:1}
-.dl{display:block;text-align:center;text-decoration:none;border-radius:14px;padding:15px;font-weight:800;font-size:16px}
+.dl{display:block;text-align:center;text-decoration:none;border-radius:16px;padding:18px 14px;font-weight:900;font-size:18px;line-height:1.25;box-shadow:0 8px 22px rgba(0,0,0,.28)}
+.diretos{display:grid;gap:10px}.diretos .dl:active{transform:scale(.99)}
 .dl-android{background:linear-gradient(135deg,#3ddc84,#1da362);color:#04240f}
 .dl-iphone{background:linear-gradient(135deg,#5ac8fa,#0a84ff);color:#04182e}
 .dl-web{background:linear-gradient(135deg,var(--ouro),#a8842a);color:#000}
@@ -95,7 +96,7 @@ select{width:100%;padding:12px;border-radius:12px;border:1px solid #3a3a3a;backg
 <header>
   <img class="logo" src="icons/icon-192.png" alt="MK">
   <h1>MK Links e Aplicativos</h1>
-  <span class="selo">v2</span>
+  <span class="selo">v3</span>
   <div class="sp"></div>
   <button class="btn-ghost" id="btnTutorial" type="button">▶ Aprenda comigo</button>
   <button class="btn-ouro" id="btnAdmin" type="button">🔐 Administrador</button>
@@ -103,7 +104,7 @@ select{width:100%;padding:12px;border-radius:12px;border:1px solid #3a3a3a;backg
 <main>
   <section class="hero">
     <h2>Baixe os aplicativos oficiais da MK</h2>
-    <p>Toque no botão de download do seu aparelho. O sistema reconhece se você está no Android ou no iPhone e já mostra o link certo.</p>
+    <p>Toque no botão grande do seu aparelho e baixe direto, sem passar por outra página. Android, Windows, iPhone e link geral ficam separados.</p>
     <div class="aparelho" id="aparelho">📱 Detectando seu aparelho…</div>
   </section>
   <div class="admin-bar" id="adminBar">
@@ -118,7 +119,7 @@ select{width:100%;padding:12px;border-radius:12px;border:1px solid #3a3a3a;backg
   <div class="grade" id="grade"></div>
   <div class="vazio" id="vazio" style="display:none">Nenhum aplicativo encontrado.</div>
 </main>
-<footer><b>MK Audiovisual</b> — o seu sonho junto com a nossa tecnologia.<br>Desenvolvido por Claudinho Maceió • v2</footer>
+<footer><b>MK Audiovisual</b> — o seu sonho junto com a nossa tecnologia.<br>Desenvolvido por Claudinho Maceió • v3</footer>
 
 <div class="modal" id="modalLogin">
   <div class="caixa">
@@ -201,7 +202,7 @@ select{width:100%;padding:12px;border-radius:12px;border:1px solid #3a3a3a;backg
     <ol class="passos">
       <li>Abra a página e veja os aplicativos oficiais da MK.</li>
       <li>O sistema reconhece seu aparelho e mostra o botão certo: Android ou iPhone.</li>
-      <li>Toque em baixar e instale o aplicativo.</li>
+      <li>Toque no botão grande Baixar direto do seu aparelho e instale, sem página intermediária.</li>
       <li>Use o QR Code para outra pessoa abrir a página do aplicativo.</li>
       <li>Administrador: entre com a senha da Central para cadastrar manualmente, editar e excluir links.</li>
       <li>Ou toque em Buscar no GitHub, informe a conta, marque repositórios/sites/APKs e importe.</li>
@@ -305,19 +306,26 @@ function marcarPendenteESincronizar(){
   salvarLocal(); localStorage.setItem(LS_PENDENTE, "1"); render(); sincronizar(false);
 }
 function linkPaginaApp(app){ return location.origin + location.pathname + "?app=" + encodeURIComponent(app.id); }
+function nomeArquivo(url){
+  try {
+    var nome = decodeURIComponent(new URL(url, location.href).pathname.split("/").filter(Boolean).pop() || "");
+    return /\.[a-z0-9]{2,5}$/i.test(nome) ? nome : "";
+  } catch(e) { return ""; }
+}
+function linkDireto(url, classe, rotulo){
+  var arquivo = nomeArquivo(url);
+  var baixar = arquivo ? ' download="' + esc(arquivo) + '"' : "";
+  return '<a class="dl ' + classe + '" href="' + esc(url) + '"' + baixar + ' rel="noopener">' + rotulo + '</a>';
+}
 function botaoPrincipal(app){
-  if (APARELHO === "android" && app.android)
-    return '<a class="dl dl-android" href="' + esc(app.android) + '">⬇ Baixar para Android</a>';
-  if (APARELHO === "iphone" && app.iphone)
-    return '<a class="dl dl-iphone" href="' + esc(app.iphone) + '">⬇ Baixar para iPhone</a>';
-  if ((APARELHO === "android" || APARELHO === "iphone") && app.web)
-    return '<a class="dl dl-web" href="' + esc(app.web) + '" target="_blank" rel="noopener">🌐 Abrir aplicativo</a>';
-  var out = "";
-  if (app.android) out += '<a class="dl dl-android" href="' + esc(app.android) + '">⬇ Baixar para Android</a>';
-  if (app.iphone) out += '<a class="dl dl-iphone" href="' + esc(app.iphone) + '">⬇ Baixar para iPhone</a>';
-  if (app.windows) out += '<a class="dl dl-windows" href="' + esc(app.windows) + '">⬇ Baixar para Windows</a>';
-  if (!out && app.web) out = '<a class="dl dl-web" href="' + esc(app.web) + '" target="_blank" rel="noopener">🌐 Abrir aplicativo</a>';
-  return out || '<span class="dl dl-off">Link em breve</span>';
+  var opcoes = [];
+  if (app.android) opcoes.push({ tipo:"android", html:linkDireto(app.android, "dl-android", "⬇ Baixar direto para Android") });
+  if (app.windows) opcoes.push({ tipo:"computador", html:linkDireto(app.windows, "dl-windows", "⬇ Baixar direto para Windows") });
+  if (app.iphone) opcoes.push({ tipo:"iphone", html:linkDireto(app.iphone, "dl-iphone", "⬇ Baixar direto para iPhone") });
+  if (app.web) opcoes.push({ tipo:"web", html:linkDireto(app.web, "dl-web", "⬇ Abrir / baixar pelo link geral") });
+  opcoes.sort(function(a,b){ return (b.tipo === APARELHO) - (a.tipo === APARELHO); });
+  return opcoes.length ? '<div class="diretos">' + opcoes.map(function(o){ return o.html; }).join("") + '</div>'
+    : '<span class="dl dl-off">Link em breve</span>';
 }
 function render(){
   var termo = ($("busca").value || "").toLowerCase().trim();
@@ -336,10 +344,6 @@ function render(){
     var icone = /^https?:\/\//.test(app.icone || "")
       ? '<img src="' + esc(app.icone) + '" alt="">' : esc(app.icone || "📱");
     var alt = "";
-    if (APARELHO !== "android" && app.android) alt += '<a href="' + esc(app.android) + '">🤖 Android</a>';
-    if (APARELHO !== "iphone" && app.iphone) alt += '<a href="' + esc(app.iphone) + '">🍎 iPhone</a>';
-    if (app.windows && APARELHO !== "computador") alt += '<a href="' + esc(app.windows) + '">🪟 Windows</a>';
-    if (app.web && APARELHO === "computador") alt += '<a href="' + esc(app.web) + '" target="_blank" rel="noopener">🌐 Site</a>';
     alt += '<button type="button" data-qr="' + esc(app.id) + '">▦ QR Code</button>';
     alt += '<button type="button" data-copiar="' + esc(app.id) + '">🔗 Copiar link</button>';
     alt += '<button type="button" data-whats="' + esc(app.id) + '">💬 WhatsApp</button>';
@@ -609,8 +613,8 @@ function ghRender(){
     if (!repo.site && !repo.apk && !repo.windows) badges += '<span class="badge">Só repositório</span>';
     var links = '<a href="' + esc(repo.html_url) + '" target="_blank" rel="noopener">Repositório</a>';
     if (repo.site) links += '<a href="' + esc(repo.site) + '" target="_blank" rel="noopener">Abrir site</a>';
-    if (repo.apk) links += '<a href="' + esc(repo.apk) + '">Baixar APK</a>';
-    if (repo.windows) links += '<a href="' + esc(repo.windows) + '">Baixar Windows</a>';
+    if (repo.apk) links += '<a href="' + esc(repo.apk) + '" download rel="noopener">Baixar APK direto</a>';
+    if (repo.windows) links += '<a href="' + esc(repo.windows) + '" download rel="noopener">Baixar Windows direto</a>';
     if (repo.releaseUrl) links += '<a href="' + esc(repo.releaseUrl) + '" target="_blank" rel="noopener">Release</a>';
     return '<div class="gh-item"><input type="checkbox" data-gh-repo="' + esc(repo.full_name) + '"' + (repo.selecionado ? " checked" : "") + '>' +
       '<span><span class="gh-nome">' + esc(repo.full_name) + '</span>' +
