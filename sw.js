@@ -1,6 +1,6 @@
-// MK Links e Aplicativos — Service Worker v5
+// MK Aplicativos — Service Worker v6
 // Desenvolvido por Claudinho Maceió
-var CACHE = "mk-links-v5";
+var CACHE = "mk-links-v6";
 var ARQUIVOS = ["./","./index.html","./manifest.json","./qrcode.min.js","./tutorial-mk-links.mp4","./icons/icon-192.png","./icons/icon-512.png","./icons/icon-maskable-512.png","./icons/icon-180.png"];
 self.addEventListener("install", function(e){
   e.waitUntil(caches.open(CACHE).then(function(c){ return c.addAll(ARQUIVOS); }).then(function(){ return self.skipWaiting(); }));
