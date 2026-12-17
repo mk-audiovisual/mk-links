@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MK Links e Aplicativos v1 — MK Audiovisual</title>
+<meta name="description" content="Links oficiais de download dos aplicativos da MK Audiovisual para Android e iPhone.">
+<meta name="theme-color" content="#000000">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<style>
+:root{--ouro:#d4af37;--ouro2:#f5d76e;--fundo:#070707;--card:#141414;--card2:#1c1c1c;--txt:#f5f0e0;--mut:#b8b0a0;--verde:#2ecc71;--azul:#3aa0ff}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:radial-gradient(1000px 500px at 50% -10%,#2a2108,var(--fundo));color:var(--txt);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh}
+header{position:sticky;top:0;z-index:20;background:rgba(0,0,0,.88);backdrop-filter:blur(8px);border-bottom:1px solid #333;padding:10px 14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.logo{width:40px;height:40px;border-radius:10px}
+h1{font-size:19px;background:linear-gradient(90deg,var(--ouro),var(--ouro2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.selo{border:1px solid var(--ouro);color:var(--ouro2);border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700}
+.sp{flex:1}
+button{cursor:pointer;border:0;border-radius:12px;padding:10px 16px;font-weight:700;font-size:14px}
+.btn-ouro{background:linear-gradient(135deg,var(--ouro),#a8842a);color:#000}
+.btn-ghost{background:transparent;color:var(--ouro2);border:1px solid #554a22}
+.btn-verde{background:var(--verde);color:#04240f}
+.btn-cinza{background:#2a2a2a;color:var(--txt)}
+.btn-vermelho{background:transparent;color:#ff8a7a;border:1px solid #6e2a22}
+main{max-width:980px;margin:0 auto;padding:18px 14px 90px}
+.hero{text-align:center;padding:14px 6px 20px}
+.hero h2{font-size:26px;margin-bottom:8px}
+.hero p{color:var(--mut);max-width:560px;margin:0 auto}
+.aparelho{display:inline-block;margin-top:12px;background:#1a1608;border:1px solid #554a22;color:var(--ouro2);border-radius:999px;padding:6px 16px;font-weight:700;font-size:14px}
+.busca{width:100%;padding:13px 16px;border-radius:14px;border:1px solid #333;background:var(--card);color:var(--txt);font-size:16px;margin:6px 0 16px}
+.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px}
+.card{background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid #333;border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.card.dest{border-color:var(--ouro);box-shadow:0 0 0 1px var(--ouro),0 10px 30px rgba(212,175,55,.15)}
+.topo{display:flex;gap:12px;align-items:center}
+.icone{width:58px;height:58px;border-radius:15px;background:#000;border:1px solid #443a18;display:flex;align-items:center;justify-content:center;font-size:30px;overflow:hidden;flex:none}
+.icone img{width:100%;height:100%;object-fit:cover}
+.nome{font-size:18px;font-weight:800}
+.versao{color:var(--mut);font-size:12px}
+.desc{color:var(--mut);font-size:14px;line-height:1.45;flex:1}
+.dl{display:block;text-align:center;text-decoration:none;border-radius:14px;padding:15px;font-weight:800;font-size:16px}
+.dl-android{background:linear-gradient(135deg,#3ddc84,#1da362);color:#04240f}
+.dl-iphone{background:linear-gradient(135deg,#5ac8fa,#0a84ff);color:#04182e}
+.dl-web{background:linear-gradient(135deg,var(--ouro),#a8842a);color:#000}
+.dl-off{background:#262626;color:#888;pointer-events:none}
+.alt{display:flex;gap:8px;flex-wrap:wrap}
+.alt a,.alt button{flex:1;text-align:center;text-decoration:none;border-radius:11px;padding:9px 6px;font-size:13px;font-weight:700;background:#222;color:var(--txt);border:1px solid #383838}
+.qrbox{display:none;text-align:center;background:#fff;border-radius:16px;padding:14px}
+.qrbox.aberto{display:block}
+.qrbox .qr{display:flex;justify-content:center}
+.qrbox p{color:#333;font-size:12px;margin-top:8px;word-break:break-all}
+.vazio{text-align:center;color:var(--mut);padding:40px 10px}
+footer{text-align:center;color:var(--mut);font-size:13px;padding:22px}
+footer b{color:var(--ouro2)}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.8);display:none;align-items:center;justify-content:center;z-index:50;padding:14px}
+.modal.aberto{display:flex}
+.caixa{background:#161616;border:1px solid #3a3a3a;border-radius:20px;max-width:560px;width:100%;max-height:92vh;overflow:auto;padding:22px}
+.caixa h3{margin-bottom:14px;font-size:19px}
+label{display:block;font-size:13px;color:var(--mut);margin:12px 0 5px;font-weight:700}
+input[type=text],input[type=url],input[type=password],textarea{width:100%;padding:12px;border-radius:12px;border:1px solid #3a3a3a;background:#0d0d0d;color:var(--txt);font-size:15px}
+textarea{min-height:70px;resize:vertical}
+.linha-check{display:flex;gap:18px;margin-top:14px;flex-wrap:wrap}
+.linha-check label{display:flex;gap:7px;align-items:center;color:var(--txt);margin:0}
+.acoes{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
+.acoes button{flex:1;padding:13px}
+.erro{color:#ff8a7a;font-size:14px;margin-top:10px;min-height:18px}
+.admin-bar{display:none;background:#171307;border:1px solid #554a22;border-radius:16px;padding:14px;margin-bottom:16px;gap:10px;flex-wrap:wrap;align-items:center}
+.admin-bar.on{display:flex}
+.admin-bar b{color:var(--ouro2)}
+.status{font-size:13px;color:var(--mut)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(80px);background:#222;border:1px solid var(--ouro);color:var(--txt);padding:12px 20px;border-radius:999px;font-weight:700;z-index:99;transition:transform .3s;max-width:92vw;text-align:center}
+.toast.on{transform:translateX(-50%) translateY(0)}
+video{width:100%;max-height:62vh;border-radius:14px;background:#000}
+.passos{margin:14px 0 0 20px;color:var(--mut);line-height:1.7;font-size:14px}
+@media(max-width:520px){.hero h2{font-size:22px}h1{font-size:16px}}
+</style>
+</head>
+<body>
+<header>
+  <img class="logo" src="icons/icon-192.png" alt="MK">
+  <h1>MK Links e Aplicativos</h1>
+  <span class="selo">v1</span>
+  <div class="sp"></div>
+  <button class="btn-ghost" id="btnTutorial" type="button">▶ Aprenda comigo</button>
+  <button class="btn-ouro" id="btnAdmin" type="button">🔐 Administrador</button>
+</header>
+<main>
+  <section class="hero">
+    <h2>Baixe os aplicativos oficiais da MK</h2>
+    <p>Toque no botão de download do seu aparelho. O sistema reconhece se você está no Android ou no iPhone e já mostra o link certo.</p>
+    <div class="aparelho" id="aparelho">📱 Detectando seu aparelho…</div>
+  </section>
+  <div class="admin-bar" id="adminBar">
+    <b>👑 Modo administrador</b>
+    <button class="btn-verde" id="btnNovo" type="button">➕ Cadastrar aplicativo</button>
+    <button class="btn-cinza" id="btnSincronizar" type="button">🔄 Sincronizar agora</button>
+    <button class="btn-vermelho" id="btnSairAdmin" type="button">Sair</button>
+    <span class="status" id="syncStatus"></span>
+  </div>
+  <input class="busca" id="busca" type="search" placeholder="🔎 Buscar aplicativo…">
+  <div class="grade" id="grade"></div>
+  <div class="vazio" id="vazio" style="display:none">Nenhum aplicativo encontrado.</div>
+</main>
+<footer><b>MK Audiovisual</b> — o seu sonho junto com a nossa tecnologia.<br>Desenvolvido por Claudinho Maceió • v1</footer>
+
+<div class="modal" id="modalLogin">
+  <div class="caixa">
+    <h3>🔐 Administrador</h3>
+    <p style="color:var(--mut);font-size:14px">Digite a senha de administrador da Central para cadastrar e cuidar dos links.</p>
+    <label for="senhaAdmin">Senha de administrador</label>
+    <input type="password" id="senhaAdmin" autocomplete="current-password">
+    <div class="erro" id="erroLogin"></div>
+    <div class="acoes">
+      <button class="btn-cinza" data-fechar="modalLogin" type="button">Cancelar</button>
+      <button class="btn-ouro" id="btnEntrar" type="button">Entrar</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="modalForm">
+  <div class="caixa">
+    <h3 id="formTitulo">➕ Cadastrar aplicativo</h3>
+    <input type="hidden" id="fId">
+    <label for="fNome">Nome do aplicativo *</label>
+    <input type="text" id="fNome" placeholder="Ex.: MK Launcher Empresa">
+    <label for="fDesc">Descrição</label>
+    <textarea id="fDesc" placeholder="Para que serve o aplicativo"></textarea>
+    <label for="fIcone">Ícone (emoji ou link da imagem)</label>
+    <input type="text" id="fIcone" placeholder="📱 ou https://…/icone.png">
+    <label for="fVersao">Versão</label>
+    <input type="text" id="fVersao" placeholder="Ex.: 1.0">
+    <label for="fAndroid">Link Android (APK ou loja)</label>
+    <input type="url" id="fAndroid" placeholder="https://…/aplicativo.apk">
+    <label for="fIphone">Link iPhone (App Store ou TestFlight)</label>
+    <input type="url" id="fIphone" placeholder="https://apps.apple.com/…">
+    <label for="fWeb">Link geral / site do aplicativo</label>
+    <input type="url" id="fWeb" placeholder="https://…">
+    <div class="linha-check">
+      <label><input type="checkbox" id="fAtivo" checked> Visível na página</label>
+      <label><input type="checkbox" id="fDest"> ⭐ Destaque</label>
+    </div>
+    <div class="erro" id="erroForm"></div>
+    <div class="acoes">
+      <button class="btn-cinza" data-fechar="modalForm" type="button">Cancelar</button>
+      <button class="btn-verde" id="btnSalvar" type="button">Salvar</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="modalTutorial">
+  <div class="caixa">
+    <h3>▶ Aprenda comigo — MK Links e Aplicativos</h3>
+    <video id="videoTutorial" src="tutorial-mk-links.mp4" controls playsinline preload="metadata"></video>
+    <ol class="passos">
+      <li>Abra a página e veja os aplicativos oficiais da MK.</li>
+      <li>O sistema reconhece seu aparelho e mostra o botão certo: Android ou iPhone.</li>
+      <li>Toque em baixar e instale o aplicativo.</li>
+      <li>Use o QR Code para outra pessoa abrir a página do aplicativo.</li>
+      <li>Administrador: entre com a senha da Central para cadastrar, editar e excluir links.</li>
+    </ol>
+    <div class="acoes"><button class="btn-ouro" data-fechar="modalTutorial" type="button">Fechar</button></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<script src="qrcode.min.js"></script>
+<script>
+"use strict";
+var SUPABASE_URL = "https://pxgseazqbdsiqinrosio.supabase.co";
+var SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InB4Z3NlYXpxYmRzaXFpbnJvc2lvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY5MTMwNzksImV4cCI6MjExMjQ4OTA3OX0.D00byY4-gl_cq_DErYjOj2E335kQTkjDSz4e8VXgTPo";
+var CHAVE_CONFIG = "mk_links_apps";
+var LS_DADOS = "mk-links-dados-v1";
+var LS_PENDENTE = "mk-links-pendente-v1";
+var LS_ADMIN = "mk-links-admin-ate";
+var SEMENTE = { apps: [{
+  id: "mk-launcher-empresa", nome: "MK Launcher Empresa",
+  desc: "Trava do celular da empresa: tela inicial só com os aplicativos que o administrador liberar. Para sair ou mexer nas configurações, pede a senha do administrador.",
+  icone: "🔒", versao: "1.0",
+  android: "https://mk-audiovisual.github.io/downloads/MK-Launcher-Empresa.apk",
+  iphone: "", web: "https://mk-audiovisual.github.io/central-uso-mk/",
+  ativo: true, dest: true, atualizadoEm: 1
+}], lapides: [] };
+var dados = carregarLocal();
+var admin = false;
+function $(id){ return document.getElementById(id); }
+function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+function toast(msg){ var t = $("toast"); t.textContent = msg; t.classList.add("on"); setTimeout(function(){ t.classList.remove("on"); }, 3200); }
+function sbH(){ return { "apikey": SUPABASE_KEY, "Authorization": "Bearer " + SUPABASE_KEY, "Content-Type": "application/json" }; }
+async function sha256(str){
+  var buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
+  return Array.from(new Uint8Array(buf)).map(function(b){ return b.toString(16).padStart(2, "0"); }).join("");
+}
+function detectarAparelho(){
+  var ua = navigator.userAgent || "";
+  if (/android/i.test(ua)) return "android";
+  if (/iphone|ipad|ipod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)) return "iphone";
+  return "computador";
+}
+var APARELHO = detectarAparelho();
+$("aparelho").textContent = APARELHO === "android" ? "🤖 Você está no Android — botão verde é o seu"
+  : APARELHO === "iphone" ? "🍎 Você está no iPhone — botão azul é o seu"
+  : "💻 Você está no computador — escolha Android ou iPhone";
+function carregarLocal(){
+  try {
+    var bruto = localStorage.getItem(LS_DADOS);
+    if (bruto) { var d = JSON.parse(bruto); if (d && Array.isArray(d.apps)) return d; }
+  } catch (e) {}
+  return JSON.parse(JSON.stringify(SEMENTE));
+}
+function salvarLocal(){ try { localStorage.setItem(LS_DADOS, JSON.stringify(dados)); } catch (e) {} }
+function mesclar(a, b){
+  var mapa = {}, lap = {};
+  [a, b].forEach(function(fonte){
+    (fonte.apps || []).forEach(function(app){
+      if (!mapa[app.id] || (app.atualizadoEm || 0) > (mapa[app.id].atualizadoEm || 0)) mapa[app.id] = app;
+    });
+    (fonte.lapides || []).forEach(function(l){
+      if (!lap[l.id] || l.em > lap[l.id].em) lap[l.id] = l;
+    });
+  });
+  var apps = Object.values(mapa).filter(function(app){
+    return !(lap[app.id] && lap[app.id].em >= (app.atualizadoEm || 0));
+  });
+  return { apps: apps, lapides: Object.values(lap) };
+}
+async function baixarServidor(){
+  var r = await fetch(SUPABASE_URL + "/rest/v1/config?chave=eq." + CHAVE_CONFIG + "&select=valor", { headers: sbH() });
+  if (!r.ok) throw new Error("servidor " + r.status);
+  var linhas = await r.json();
+  if (!linhas.length || !linhas[0].valor) return null;
+  var v = linhas[0].valor;
+  return typeof v === "string" ? JSON.parse(v) : v;
+}
+async function subirServidor(){
+  var r = await fetch(SUPABASE_URL + "/rest/v1/config?on_conflict=chave", {
+    method: "POST",
+    headers: Object.assign(sbH(), { "Prefer": "resolution=merge-duplicates" }),
+    body: JSON.stringify({ chave: CHAVE_CONFIG, valor: JSON.stringify(dados) })
+  });
+  if (!r.ok) throw new Error("servidor " + r.status);
+  localStorage.removeItem(LS_PENDENTE);
+}
+async function sincronizar(mostrar){
+  try {
+    var remoto = await baixarServidor();
+    if (remoto) dados = mesclar(dados, remoto);
+    salvarLocal(); render();
+    if (admin || localStorage.getItem(LS_PENDENTE)) await subirServidor();
+    $("syncStatus").textContent = "✅ Sincronizado com o servidor";
+    if (mostrar) toast("✅ Sincronizado");
+  } catch (e) {
+    $("syncStatus").textContent = "📴 Sem internet — guardado neste aparelho, sobe quando voltar";
+    if (mostrar) toast("📴 Sem internet: fica guardado e sincroniza depois");
+  }
+}
+function marcarPendenteESincronizar(){
+  salvarLocal(); localStorage.setItem(LS_PENDENTE, "1"); render(); sincronizar(false);
+}
+function linkPaginaApp(app){ return location.origin + location.pathname + "?app=" + encodeURIComponent(app.id); }
+function botaoPrincipal(app){
+  if (APARELHO === "android" && app.android)
+    return '<a class="dl dl-android" href="' + esc(app.android) + '">⬇ Baixar para Android</a>';
+  if (APARELHO === "iphone" && app.iphone)
+    return '<a class="dl dl-iphone" href="' + esc(app.iphone) + '">⬇ Baixar para iPhone</a>';
+  if ((APARELHO === "android" || APARELHO === "iphone") && app.web)
+    return '<a class="dl dl-web" href="' + esc(app.web) + '" target="_blank" rel="noopener">🌐 Abrir aplicativo</a>';
+  var out = "";
+  if (app.android) out += '<a class="dl dl-android" href="' + esc(app.android) + '">⬇ Baixar para Android</a>';
+  if (app.iphone) out += '<a class="dl dl-iphone" href="' + esc(app.iphone) + '">⬇ Baixar para iPhone</a>';
+  if (!out && app.web) out = '<a class="dl dl-web" href="' + esc(app.web) + '" target="_blank" rel="noopener">🌐 Abrir aplicativo</a>';
+  return out || '<span class="dl dl-off">Link em breve</span>';
+}
+function render(){
+  var termo = ($("busca").value || "").toLowerCase().trim();
+  var foco = new URLSearchParams(location.search).get("app");
+  var lista = dados.apps.filter(function(app){
+    if (!admin && app.ativo === false) return false;
+    if (foco && app.id !== foco && !admin) return false;
+    if (termo && (app.nome + " " + (app.desc || "")).toLowerCase().indexOf(termo) < 0) return false;
+    return true;
+  }).sort(function(a, b){
+    if (!!b.dest !== !!a.dest) return b.dest ? 1 : -1;
+    return a.nome.localeCompare(b.nome, "pt-BR");
+  });
+  $("vazio").style.display = lista.length ? "none" : "block";
+  $("grade").innerHTML = lista.map(function(app){
+    var icone = /^https?:\/\//.test(app.icone || "")
+      ? '<img src="' + esc(app.icone) + '" alt="">' : esc(app.icone || "📱");
+    var alt = "";
+    if (APARELHO !== "android" && app.android) alt += '<a href="' + esc(app.android) + '">🤖 Android</a>';
+    if (APARELHO !== "iphone" && app.iphone) alt += '<a href="' + esc(app.iphone) + '">🍎 iPhone</a>';
+    if (app.web && APARELHO === "computador") alt += '<a href="' + esc(app.web) + '" target="_blank" rel="noopener">🌐 Site</a>';
+    alt += '<button type="button" data-qr="' + esc(app.id) + '">▦ QR Code</button>';
+    alt += '<button type="button" data-copiar="' + esc(app.id) + '">🔗 Copiar link</button>';
+    alt += '<button type="button" data-whats="' + esc(app.id) + '">💬 WhatsApp</button>';
+    var adm = admin
+      ? '<div class="alt"><button type="button" data-editar="' + esc(app.id) + '">✏️ Editar</button>' +
+        '<button type="button" data-excluir="' + esc(app.id) + '">🗑️ Excluir</button></div>' +
+        (app.ativo === false ? '<span class="versao">🙈 Oculto na página pública</span>' : "")
+      : "";
+    return '<article class="card' + (app.dest ? " dest" : "") + '">' +
+      '<div class="topo"><div class="icone">' + icone + '</div><div>' +
+      '<div class="nome">' + (app.dest ? "⭐ " : "") + esc(app.nome) + '</div>' +
+      (app.versao ? '<div class="versao">Versão ' + esc(app.versao) + '</div>' : "") +
+      '</div></div>' +
+      '<p class="desc">' + esc(app.desc || "") + '</p>' +
+      botaoPrincipal(app) +
+      '<div class="alt">' + alt + '</div>' +
+      '<div class="qrbox" id="qr-' + esc(app.id) + '"><div class="qr"></div><p>' + esc(linkPaginaApp(app)) + '</p></div>' +
+      adm + '</article>';
+  }).join("");
+}
+$("busca").addEventListener("input", render);
+$("grade").addEventListener("click", function(ev){
+  var btn = ev.target.closest("button[data-qr],button[data-copiar],button[data-whats],button[data-editar],button[data-excluir]");
+  if (!btn) return;
+  var id = btn.dataset.qr || btn.dataset.copiar || btn.dataset.whats || btn.dataset.editar || btn.dataset.excluir;
+  var app = dados.apps.find(function(a){ return a.id === id; });
+  if (!app) return;
+  if (btn.dataset.qr) {
+    var box = $("qr-" + id);
+    box.classList.toggle("aberto");
+    var alvo = box.querySelector(".qr");
+    if (box.classList.contains("aberto") && !alvo.innerHTML && window.QRCode) {
+      new QRCode(alvo, { text: linkPaginaApp(app), width: 190, height: 190, correctLevel: QRCode.CorrectLevel.M });
+    }
+  }
+  if (btn.dataset.copiar) {
+    var link = linkPaginaApp(app);
+    if (navigator.clipboard) navigator.clipboard.writeText(link).then(function(){ toast("🔗 Link copiado"); });
+    else toast(link);
+  }
+  if (btn.dataset.whats) {
+    var texto = "Baixe o aplicativo " + app.nome + " da MK Audiovisual: " + linkPaginaApp(app);
+    window.open("https://wa.me/?text=" + encodeURIComponent(texto), "_blank");
+  }
+  if (btn.dataset.editar) abrirForm(app);
+  if (btn.dataset.excluir) {
+    if (!confirm("Excluir o aplicativo \"" + app.nome + "\" da página?")) return;
+    dados.apps = dados.apps.filter(function(a){ return a.id !== id; });
+    dados.lapides = (dados.lapides || []).filter(function(l){ return l.id !== id; });
+    dados.lapides.push({ id: id, em: Date.now() });
+    marcarPendenteESincronizar();
+    toast("🗑️ Aplicativo excluído");
+  }
+});
+function abrirModal(id){ $(id).classList.add("aberto"); }
+function fecharModal(id){
+  $(id).classList.remove("aberto");
+  if (id === "modalTutorial") $("videoTutorial").pause();
+}
+document.querySelectorAll("[data-fechar]").forEach(function(b){
+  b.addEventListener("click", function(){ fecharModal(b.dataset.fechar); });
+});
+document.querySelectorAll(".modal").forEach(function(m){
+  m.addEventListener("click", function(ev){ if (ev.target === m) fecharModal(m.id); });
+});
+document.addEventListener("keydown", function(ev){
+  if (ev.key === "Escape") document.querySelectorAll(".modal.aberto").forEach(function(m){ fecharModal(m.id); });
+});
+$("btnTutorial").addEventListener("click", function(){
+  abrirModal("modalTutorial");
+  var v = $("videoTutorial"); v.currentTime = 0; v.play().catch(function(){});
+});
+function aplicarAdmin(){
+  $("adminBar").classList.toggle("on", admin);
+  $("btnAdmin").textContent = admin ? "👑 Administrador ativo" : "🔐 Administrador";
+  render();
+}
+$("btnAdmin").addEventListener("click", function(){
+  if (admin) { toast("👑 Você já está como administrador"); return; }
+  $("erroLogin").textContent = ""; $("senhaAdmin").value = "";
+  abrirModal("modalLogin");
+  setTimeout(function(){ $("senhaAdmin").focus(); }, 100);
+});
+async function entrarAdmin(){
+  var senha = $("senhaAdmin").value;
+  if (!senha) { $("erroLogin").textContent = "Digite a senha."; return; }
+  $("erroLogin").textContent = "Conferindo…";
+  try {
+    var r = await fetch(SUPABASE_URL + "/rest/v1/config?chave=eq.admin_hash&select=valor", { headers: sbH() });
+    var linhas = await r.json();
+    var esperado = linhas.length ? linhas[0].valor : null;
+    var hash = await sha256("admin|" + senha);
+    if (esperado && hash === esperado) {
+      admin = true;
+      localStorage.setItem(LS_ADMIN, String(Date.now() + 12 * 60 * 60 * 1000));
+      fecharModal("modalLogin"); aplicarAdmin(); sincronizar(false);
+      toast("👑 Bem-vindo, administrador");
+    } else {
+      $("erroLogin").textContent = "Senha incorreta. Confira e tente de novo.";
+    }
+  } catch (e) {
+    $("erroLogin").textContent = "Sem internet para conferir a senha. Tente de novo conectado.";
+  }
+}
+$("btnEntrar").addEventListener("click", entrarAdmin);
+$("senhaAdmin").addEventListener("keydown", function(ev){ if (ev.key === "Enter") entrarAdmin(); });
+$("btnSairAdmin").addEventListener("click", function(){
+  admin = false; localStorage.removeItem(LS_ADMIN); aplicarAdmin(); toast("Saiu do modo administrador");
+});
+$("btnSincronizar").addEventListener("click", function(){ sincronizar(true); });
+function abrirForm(app){
+  $("formTitulo").textContent = app ? "✏️ Editar aplicativo" : "➕ Cadastrar aplicativo";
+  $("fId").value = app ? app.id : "";
+  $("fNome").value = app ? app.nome : "";
+  $("fDesc").value = app ? (app.desc || "") : "";
+  $("fIcone").value = app ? (app.icone || "") : "";
+  $("fVersao").value = app ? (app.versao || "") : "";
+  $("fAndroid").value = app ? (app.android || "") : "";
+  $("fIphone").value = app ? (app.iphone || "") : "";
+  $("fWeb").value = app ? (app.web || "") : "";
+  $("fAtivo").checked = app ? app.ativo !== false : true;
+  $("fDest").checked = app ? !!app.dest : false;
+  $("erroForm").textContent = "";
+  abrirModal("modalForm");
+}
+$("btnNovo").addEventListener("click", function(){ abrirForm(null); });
+function slug(nome){
+  return nome.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "app";
+}
+$("btnSalvar").addEventListener("click", function(){
+  var nome = $("fNome").value.trim();
+  var id = $("fId").value;
+  if (!nome) { $("erroForm").textContent = "O nome do aplicativo é obrigatório."; return; }
+  var duplicado = dados.apps.some(function(a){
+    return a.id !== id && a.nome.toLowerCase() === nome.toLowerCase();
+  });
+  if (duplicado) { $("erroForm").textContent = "Já existe um aplicativo com esse nome. Nome duplicado não pode."; return; }
+  ["fAndroid", "fIphone", "fWeb"].forEach(function(campo){
+    var v = $(campo).value.trim();
+    if (v && !/^https?:\/\//i.test(v)) $(campo).value = "https://" + v;
+  });
+  if (!$("fAndroid").value.trim() && !$("fIphone").value.trim() && !$("fWeb").value.trim()) {
+    $("erroForm").textContent = "Coloque pelo menos um link: Android, iPhone ou site."; return;
+  }
+  var app = {
+    id: id || slug(nome) + "-" + Date.now().toString(36),
+    nome: nome, desc: $("fDesc").value.trim(),
+    icone: $("fIcone").value.trim() || "📱",
+    versao: $("fVersao").value.trim(),
+    android: $("fAndroid").value.trim(),
+    iphone: $("fIphone").value.trim(),
+    web: $("fWeb").value.trim(),
+    ativo: $("fAtivo").checked, dest: $("fDest").checked,
+    atualizadoEm: Date.now()
+  };
+  var i = dados.apps.findIndex(function(a){ return a.id === app.id; });
+  if (i >= 0) dados.apps[i] = app; else dados.apps.push(app);
+  dados.lapides = (dados.lapides || []).filter(function(l){ return l.id !== app.id; });
+  fecharModal("modalForm");
+  marcarPendenteESincronizar();
+  toast("✅ Aplicativo salvo");
+});
+if (Number(localStorage.getItem(LS_ADMIN) || 0) > Date.now()) admin = true;
+aplicarAdmin();
+sincronizar(false);
+window.addEventListener("online", function(){ sincronizar(false); });
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function(){ navigator.serviceWorker.register("sw.js").catch(function(){}); });
+}
+</script>
+</body>
+</html>
