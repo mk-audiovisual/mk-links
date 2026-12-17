@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>MK Links e Aplicativos v1 — MK Audiovisual</title>
+<title>MK Links e Aplicativos v2 — MK Audiovisual</title>
 <meta name="description" content="Links oficiais de download dos aplicativos da MK Audiovisual para Android e iPhone.">
 <meta name="theme-color" content="#000000">
 <link rel="manifest" href="manifest.json">
@@ -73,6 +73,21 @@ textarea{min-height:70px;resize:vertical}
 .toast.on{transform:translateX(-50%) translateY(0)}
 video{width:100%;max-height:62vh;border-radius:14px;background:#000}
 .passos{margin:14px 0 0 20px;color:var(--mut);line-height:1.7;font-size:14px}
+.caixa-larga{max-width:900px}
+.gh-grid{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:end}
+.gh-lista{display:flex;flex-direction:column;gap:10px;margin-top:14px;max-height:48vh;overflow:auto;padding-right:2px}
+.gh-item{display:flex;gap:11px;align-items:flex-start;background:#101010;border:1px solid #333;border-radius:15px;padding:13px}
+.gh-item input{width:21px;height:21px;margin-top:2px;accent-color:var(--ouro)}
+.gh-item .gh-nome{font-weight:800;word-break:break-word}
+.gh-item .gh-desc{color:var(--mut);font-size:13px;line-height:1.4;margin-top:3px}
+.gh-badges{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.badge{font-size:11px;font-weight:800;border:1px solid #444;border-radius:999px;padding:3px 8px;color:var(--mut)}
+.badge.ok{color:#7ee2a8;border-color:#256b42}.badge.site{color:var(--ouro2);border-color:#554a22}.badge.apk{color:#7ee2a8;border-color:#256b42}.badge.win{color:#8ecbff;border-color:#245b86}.badge.priv{color:#ffb199;border-color:#6e2a22}
+.gh-links{display:flex;gap:12px;flex-wrap:wrap;margin-top:7px;font-size:12px}.gh-links a{color:var(--ouro2)}
+.ajuda{color:var(--mut);font-size:13px;line-height:1.5;margin-top:10px}.ajuda a{color:var(--ouro2)}
+select{width:100%;padding:12px;border-radius:12px;border:1px solid #3a3a3a;background:#0d0d0d;color:var(--txt);font-size:15px}
+.dl-windows{background:linear-gradient(135deg,#4cc2ff,#0067c0);color:#fff}
+@media(max-width:620px){.gh-grid{grid-template-columns:1fr}.gh-grid button{width:100%}}
 @media(max-width:520px){.hero h2{font-size:22px}h1{font-size:16px}}
 </style>
 </head>
@@ -80,7 +95,7 @@ video{width:100%;max-height:62vh;border-radius:14px;background:#000}
 <header>
   <img class="logo" src="icons/icon-192.png" alt="MK">
   <h1>MK Links e Aplicativos</h1>
-  <span class="selo">v1</span>
+  <span class="selo">v2</span>
   <div class="sp"></div>
   <button class="btn-ghost" id="btnTutorial" type="button">▶ Aprenda comigo</button>
   <button class="btn-ouro" id="btnAdmin" type="button">🔐 Administrador</button>
@@ -93,7 +108,8 @@ video{width:100%;max-height:62vh;border-radius:14px;background:#000}
   </section>
   <div class="admin-bar" id="adminBar">
     <b>👑 Modo administrador</b>
-    <button class="btn-verde" id="btnNovo" type="button">➕ Cadastrar aplicativo</button>
+    <button class="btn-verde" id="btnNovo" type="button">➕ Cadastrar manualmente</button>
+    <button class="btn-ouro" id="btnGitHub" type="button">🐙 Buscar no GitHub</button>
     <button class="btn-cinza" id="btnSincronizar" type="button">🔄 Sincronizar agora</button>
     <button class="btn-vermelho" id="btnSairAdmin" type="button">Sair</button>
     <span class="status" id="syncStatus"></span>
@@ -102,7 +118,7 @@ video{width:100%;max-height:62vh;border-radius:14px;background:#000}
   <div class="grade" id="grade"></div>
   <div class="vazio" id="vazio" style="display:none">Nenhum aplicativo encontrado.</div>
 </main>
-<footer><b>MK Audiovisual</b> — o seu sonho junto com a nossa tecnologia.<br>Desenvolvido por Claudinho Maceió • v1</footer>
+<footer><b>MK Audiovisual</b> — o seu sonho junto com a nossa tecnologia.<br>Desenvolvido por Claudinho Maceió • v2</footer>
 
 <div class="modal" id="modalLogin">
   <div class="caixa">
@@ -134,6 +150,8 @@ video{width:100%;max-height:62vh;border-radius:14px;background:#000}
     <input type="url" id="fAndroid" placeholder="https://…/aplicativo.apk">
     <label for="fIphone">Link iPhone (App Store ou TestFlight)</label>
     <input type="url" id="fIphone" placeholder="https://apps.apple.com/…">
+    <label for="fWindows">Link Windows (instalador .exe/.msi)</label>
+    <input type="url" id="fWindows" placeholder="https://…/aplicativo.exe">
     <label for="fWeb">Link geral / site do aplicativo</label>
     <input type="url" id="fWeb" placeholder="https://…">
     <div class="linha-check">
@@ -148,6 +166,34 @@ video{width:100%;max-height:62vh;border-radius:14px;background:#000}
   </div>
 </div>
 
+<div class="modal" id="modalGitHub">
+  <div class="caixa caixa-larga">
+    <h3>🐙 Buscar links direto do GitHub</h3>
+    <p class="ajuda">Informe o usuário ou organização. O sistema lista os repositórios, identifica sites do GitHub Pages e procura APK/Windows nas Releases. Depois marque os que quer importar. O cadastro manual continua funcionando normalmente.</p>
+    <div class="gh-grid">
+      <div><label for="ghConta">Usuário ou organização do GitHub</label><input type="text" id="ghConta" value="mk-audiovisual" autocomplete="off" placeholder="Ex.: mk-audiovisual"></div>
+      <button class="btn-ouro" id="btnBuscarGitHub" type="button">🔎 Buscar conta</button>
+    </div>
+    <label for="ghToken">Autorização para repositórios privados (opcional)</label>
+    <input type="password" id="ghToken" autocomplete="off" placeholder="Cole um token somente leitura — nunca a senha">
+    <p class="ajuda">Para conta pública não precisa. Para repositórios privados, crie no GitHub um <b>token refinado somente leitura</b> com acesso aos repositórios desejados e permissões de leitura de conteúdo/metadados. <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">Criar token no GitHub</a>. O token fica só nesta aba do aparelho, não é salvo no servidor nem sincronizado. <button class="btn-cinza" id="btnLimparToken" type="button" style="padding:5px 10px">Apagar token desta aba</button></p>
+    <div class="gh-grid" style="margin-top:12px">
+      <div><label for="ghFiltro">Filtrar resultado</label><input type="text" id="ghFiltro" placeholder="Nome do repositório…"></div>
+      <div><label for="ghTipo">Mostrar</label><select id="ghTipo"><option value="todos">Todos</option><option value="site">Só com site/Pages</option><option value="apk">Só com APK</option><option value="windows">Só com Windows</option><option value="privado">Só privados</option></select></div>
+    </div>
+    <div class="erro" id="ghStatus" style="color:var(--mut)"></div>
+    <div class="acoes" style="margin-top:8px">
+      <button class="btn-cinza" id="btnGhSelecionarUteis" type="button">Marcar sites e downloads</button>
+      <button class="btn-cinza" id="btnGhLimparSelecao" type="button">Desmarcar todos</button>
+    </div>
+    <div class="gh-lista" id="ghLista"><div class="vazio">Toque em “Buscar conta” para listar os repositórios.</div></div>
+    <div class="acoes">
+      <button class="btn-cinza" data-fechar="modalGitHub" type="button">Fechar</button>
+      <button class="btn-verde" id="btnImportarGitHub" type="button">⬇ Importar selecionados</button>
+    </div>
+  </div>
+</div>
+
 <div class="modal" id="modalTutorial">
   <div class="caixa">
     <h3>▶ Aprenda comigo — MK Links e Aplicativos</h3>
@@ -157,7 +203,8 @@ video{width:100%;max-height:62vh;border-radius:14px;background:#000}
       <li>O sistema reconhece seu aparelho e mostra o botão certo: Android ou iPhone.</li>
       <li>Toque em baixar e instale o aplicativo.</li>
       <li>Use o QR Code para outra pessoa abrir a página do aplicativo.</li>
-      <li>Administrador: entre com a senha da Central para cadastrar, editar e excluir links.</li>
+      <li>Administrador: entre com a senha da Central para cadastrar manualmente, editar e excluir links.</li>
+      <li>Ou toque em Buscar no GitHub, informe a conta, marque repositórios/sites/APKs e importe.</li>
     </ol>
     <div class="acoes"><button class="btn-ouro" data-fechar="modalTutorial" type="button">Fechar</button></div>
   </div>
@@ -268,6 +315,7 @@ function botaoPrincipal(app){
   var out = "";
   if (app.android) out += '<a class="dl dl-android" href="' + esc(app.android) + '">⬇ Baixar para Android</a>';
   if (app.iphone) out += '<a class="dl dl-iphone" href="' + esc(app.iphone) + '">⬇ Baixar para iPhone</a>';
+  if (app.windows) out += '<a class="dl dl-windows" href="' + esc(app.windows) + '">⬇ Baixar para Windows</a>';
   if (!out && app.web) out = '<a class="dl dl-web" href="' + esc(app.web) + '" target="_blank" rel="noopener">🌐 Abrir aplicativo</a>';
   return out || '<span class="dl dl-off">Link em breve</span>';
 }
@@ -290,6 +338,7 @@ function render(){
     var alt = "";
     if (APARELHO !== "android" && app.android) alt += '<a href="' + esc(app.android) + '">🤖 Android</a>';
     if (APARELHO !== "iphone" && app.iphone) alt += '<a href="' + esc(app.iphone) + '">🍎 iPhone</a>';
+    if (app.windows && APARELHO !== "computador") alt += '<a href="' + esc(app.windows) + '">🪟 Windows</a>';
     if (app.web && APARELHO === "computador") alt += '<a href="' + esc(app.web) + '" target="_blank" rel="noopener">🌐 Site</a>';
     alt += '<button type="button" data-qr="' + esc(app.id) + '">▦ QR Code</button>';
     alt += '<button type="button" data-copiar="' + esc(app.id) + '">🔗 Copiar link</button>';
@@ -410,6 +459,7 @@ function abrirForm(app){
   $("fVersao").value = app ? (app.versao || "") : "";
   $("fAndroid").value = app ? (app.android || "") : "";
   $("fIphone").value = app ? (app.iphone || "") : "";
+  $("fWindows").value = app ? (app.windows || "") : "";
   $("fWeb").value = app ? (app.web || "") : "";
   $("fAtivo").checked = app ? app.ativo !== false : true;
   $("fDest").checked = app ? !!app.dest : false;
@@ -429,11 +479,11 @@ $("btnSalvar").addEventListener("click", function(){
     return a.id !== id && a.nome.toLowerCase() === nome.toLowerCase();
   });
   if (duplicado) { $("erroForm").textContent = "Já existe um aplicativo com esse nome. Nome duplicado não pode."; return; }
-  ["fAndroid", "fIphone", "fWeb"].forEach(function(campo){
+  ["fAndroid", "fIphone", "fWindows", "fWeb"].forEach(function(campo){
     var v = $(campo).value.trim();
     if (v && !/^https?:\/\//i.test(v)) $(campo).value = "https://" + v;
   });
-  if (!$("fAndroid").value.trim() && !$("fIphone").value.trim() && !$("fWeb").value.trim()) {
+  if (!$("fAndroid").value.trim() && !$("fIphone").value.trim() && !$("fWindows").value.trim() && !$("fWeb").value.trim()) {
     $("erroForm").textContent = "Coloque pelo menos um link: Android, iPhone ou site."; return;
   }
   var app = {
@@ -443,10 +493,13 @@ $("btnSalvar").addEventListener("click", function(){
     versao: $("fVersao").value.trim(),
     android: $("fAndroid").value.trim(),
     iphone: $("fIphone").value.trim(),
+    windows: $("fWindows").value.trim(),
     web: $("fWeb").value.trim(),
     ativo: $("fAtivo").checked, dest: $("fDest").checked,
     atualizadoEm: Date.now()
   };
+  var anterior = dados.apps.find(function(a){ return a.id === app.id; });
+  if (anterior && anterior.origem) app.origem = anterior.origem;
   var i = dados.apps.findIndex(function(a){ return a.id === app.id; });
   if (i >= 0) dados.apps[i] = app; else dados.apps.push(app);
   dados.lapides = (dados.lapides || []).filter(function(l){ return l.id !== app.id; });
@@ -454,6 +507,233 @@ $("btnSalvar").addEventListener("click", function(){
   marcarPendenteESincronizar();
   toast("✅ Aplicativo salvo");
 });
+
+/* ===== GitHub: buscar conta, Pages, Releases/APK e importar ===== */
+var ghRepos = [];
+var ghBuscando = false;
+function ghToken(){ return ($("ghToken").value || sessionStorage.getItem("mk-links-gh-token") || "").trim(); }
+function ghHeaders(){
+  var h = { "Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28" };
+  var t = ghToken(); if (t) h.Authorization = "Bearer " + t;
+  return h;
+}
+async function ghApi(caminho){
+  var r = await fetch("https://api.github.com" + caminho, { headers: ghHeaders() });
+  var restante = r.headers.get("x-ratelimit-remaining");
+  if (!r.ok) {
+    var detalhe = "";
+    try { detalhe = (await r.json()).message || ""; } catch(e) {}
+    if (r.status === 401) throw new Error("Autorização recusada pelo GitHub. Confira o token somente leitura.");
+    if (r.status === 403 && restante === "0") throw new Error("Limite de consultas do GitHub atingido. Aguarde ou use um token somente leitura.");
+    if (r.status === 404) throw new Error("Conta ou repositório não encontrado, ou sem permissão para ver.");
+    throw new Error("GitHub respondeu " + r.status + (detalhe ? ": " + detalhe : ""));
+  }
+  return { dados: await r.json(), restante: restante };
+}
+function ghSite(repo){
+  if (repo.homepage && /^https?:\/\//i.test(repo.homepage)) return repo.homepage;
+  if (!repo.has_pages) return "";
+  var dono = repo.owner.login;
+  if (repo.name.toLowerCase() === (dono + ".github.io").toLowerCase()) return "https://" + dono + ".github.io/";
+  return "https://" + dono + ".github.io/" + repo.name + "/";
+}
+function ghNomeBonito(nome){
+  return nome.replace(/[-_]+/g, " ").replace(/\b\w/g, function(c){ return c.toUpperCase(); })
+    .replace(/\bMk\b/g, "MK").replace(/\bSst\b/g, "SST").replace(/\bEad\b/g, "EAD");
+}
+async function ghBuscarReleases(repo){
+  repo.apk = ""; repo.windows = ""; repo.versaoRelease = ""; repo.releaseUrl = ""; repo.erroRelease = "";
+  try {
+    var resp = await ghApi("/repos/" + repo.full_name + "/releases?per_page=10");
+    for (var i = 0; i < resp.dados.length; i++) {
+      var rel = resp.dados[i]; if (rel.draft) continue;
+      var assets = rel.assets || [];
+      var apk = assets.find(function(a){ return /\.apk$/i.test(a.name); });
+      var win = assets.find(function(a){ return /\.(exe|msi)$/i.test(a.name); });
+      if ((apk || win) && !repo.releaseUrl) {
+        repo.releaseUrl = rel.html_url || "";
+        repo.versaoRelease = rel.tag_name || rel.name || "";
+      }
+      if (apk && !repo.apk) repo.apk = apk.browser_download_url;
+      if (win && !repo.windows) repo.windows = win.browser_download_url;
+      if (repo.apk && repo.windows) break;
+    }
+  } catch(e) { repo.erroRelease = e.message; }
+}
+async function ghBuscarApksNaPastaDownloads(repo){
+  // APK publicado direto no site (ex.: downloads/arquivo.apk), fora das Releases.
+  if (repo.apk || !repo.has_pages) return;
+  try {
+    var resp = await ghApi("/repos/" + repo.full_name + "/contents/downloads");
+    if (!Array.isArray(resp.dados)) return;
+    var apk = resp.dados.find(function(a){ return a.type === "file" && /\.apk$/i.test(a.name); });
+    var win = resp.dados.find(function(a){ return a.type === "file" && /\.(exe|msi)$/i.test(a.name); });
+    var base = ghSite(repo);
+    if (apk && base) repo.apk = new URL("downloads/" + encodeURIComponent(apk.name), base).href;
+    if (win && base && !repo.windows) repo.windows = new URL("downloads/" + encodeURIComponent(win.name), base).href;
+  } catch(e) { /* pasta downloads é opcional */ }
+}
+async function ghEmLotes(itens, tamanho, fn, progresso){
+  var indice = 0, feitos = 0;
+  async function trabalhador(){
+    while (indice < itens.length) {
+      var atual = itens[indice++];
+      await fn(atual);
+      feitos++; if (progresso) progresso(feitos, itens.length);
+    }
+  }
+  var trabalhadores = [];
+  for (var i = 0; i < Math.min(tamanho, itens.length); i++) trabalhadores.push(trabalhador());
+  await Promise.all(trabalhadores);
+}
+function ghRender(){
+  var termo = ($("ghFiltro").value || "").toLowerCase().trim();
+  var tipo = $("ghTipo").value;
+  var lista = ghRepos.filter(function(repo){
+    if (termo && (repo.full_name + " " + (repo.description || "")).toLowerCase().indexOf(termo) < 0) return false;
+    if (tipo === "site" && !repo.site) return false;
+    if (tipo === "apk" && !repo.apk) return false;
+    if (tipo === "windows" && !repo.windows) return false;
+    if (tipo === "privado" && !repo.private) return false;
+    return true;
+  });
+  if (!lista.length) {
+    $("ghLista").innerHTML = '<div class="vazio">Nenhum repositório neste filtro.</div>';
+    return;
+  }
+  $("ghLista").innerHTML = lista.map(function(repo){
+    var badges = '<span class="badge ' + (repo.private ? "priv" : "ok") + '">' + (repo.private ? "🔒 Privado" : "🌎 Público") + '</span>';
+    if (repo.site) badges += '<span class="badge site">🌐 Site/Pages</span>';
+    if (repo.apk) badges += '<span class="badge apk">🤖 APK' + (repo.versaoRelease ? " " + esc(repo.versaoRelease) : "") + '</span>';
+    if (repo.windows) badges += '<span class="badge win">🪟 Windows</span>';
+    if (!repo.site && !repo.apk && !repo.windows) badges += '<span class="badge">Só repositório</span>';
+    var links = '<a href="' + esc(repo.html_url) + '" target="_blank" rel="noopener">Repositório</a>';
+    if (repo.site) links += '<a href="' + esc(repo.site) + '" target="_blank" rel="noopener">Abrir site</a>';
+    if (repo.apk) links += '<a href="' + esc(repo.apk) + '">Baixar APK</a>';
+    if (repo.windows) links += '<a href="' + esc(repo.windows) + '">Baixar Windows</a>';
+    if (repo.releaseUrl) links += '<a href="' + esc(repo.releaseUrl) + '" target="_blank" rel="noopener">Release</a>';
+    return '<div class="gh-item"><input type="checkbox" data-gh-repo="' + esc(repo.full_name) + '"' + (repo.selecionado ? " checked" : "") + '>' +
+      '<span><span class="gh-nome">' + esc(repo.full_name) + '</span>' +
+      '<span class="gh-desc" style="display:block">' + esc(repo.description || "Sem descrição no GitHub.") + '</span>' +
+      '<span class="gh-badges">' + badges + '</span>' +
+      '<span class="gh-links">' + links + '</span></span></div>';
+  }).join("");
+}
+async function ghBuscarConta(){
+  if (ghBuscando) return;
+  var conta = $("ghConta").value.trim().replace(/^@/, "").replace(/^https?:\/\/github\.com\//i, "").replace(/\/.*$/, "");
+  if (!conta) { $("ghStatus").textContent = "Informe o usuário ou organização."; return; }
+  $("ghConta").value = conta;
+  var token = $("ghToken").value.trim();
+  if (token) sessionStorage.setItem("mk-links-gh-token", token);
+  ghBuscando = true; ghRepos = []; ghRender();
+  $("btnBuscarGitHub").disabled = true;
+  $("ghStatus").textContent = "🔎 Buscando " + conta + " no GitHub…";
+  try {
+    var perfil = (await ghApi("/users/" + encodeURIComponent(conta))).dados;
+    var base = perfil.type === "Organization"
+      ? "/orgs/" + encodeURIComponent(conta) + "/repos"
+      : "/users/" + encodeURIComponent(conta) + "/repos";
+    // Com token, também traz privados da conta autorizada que o token alcança.
+    if (token) base = "/user/repos?affiliation=owner,collaborator,organization_member&visibility=all";
+    var todos = [], pagina = 1, restante = "";
+    while (pagina <= 10) {
+      var separador = base.indexOf("?") >= 0 ? "&" : "?";
+      var resp = await ghApi(base + separador + "per_page=100&page=" + pagina + "&sort=updated&direction=desc");
+      restante = resp.restante;
+      var lote = resp.dados.filter(function(repo){
+        return !token || repo.owner.login.toLowerCase() === conta.toLowerCase();
+      });
+      todos = todos.concat(lote);
+      if (resp.dados.length < 100) break;
+      pagina++;
+    }
+    ghRepos = todos.map(function(repo){
+      repo.site = ghSite(repo);
+      repo.selecionado = !!(repo.site || repo.name.toLowerCase().indexOf("launcher") >= 0);
+      return repo;
+    });
+    ghRender();
+    $("ghStatus").textContent = "✅ " + ghRepos.length + " repositório(s) de " + conta + ". Procurando APK/Windows nas Releases…";
+    await ghEmLotes(ghRepos, 4, async function(repo){
+      await ghBuscarReleases(repo);
+      await ghBuscarApksNaPastaDownloads(repo);
+      if (repo.apk || repo.windows) repo.selecionado = true;
+    }, function(feitos, total){
+      $("ghStatus").textContent = "🔎 Conferindo downloads: " + feitos + " de " + total + " repositórios…";
+      ghRender();
+    });
+    var sites = ghRepos.filter(function(r){ return r.site; }).length;
+    var apks = ghRepos.filter(function(r){ return r.apk; }).length;
+    var wins = ghRepos.filter(function(r){ return r.windows; }).length;
+    $("ghStatus").textContent = "✅ " + ghRepos.length + " repositório(s), " + sites + " com site/Pages, " + apks + " com APK e " + wins + " com Windows. Marque e importe." +
+      (restante !== "" && restante != null ? " Consultas restantes nesta hora: " + restante + "." : "");
+    ghRender();
+  } catch(e) {
+    $("ghStatus").textContent = "⚠️ " + e.message;
+  } finally {
+    ghBuscando = false; $("btnBuscarGitHub").disabled = false;
+  }
+}
+function ghImportar(){
+  var selecionados = ghRepos.filter(function(r){ return r.selecionado; });
+  if (!selecionados.length) { $("ghStatus").textContent = "Marque pelo menos um repositório para importar."; return; }
+  var novos = 0, atualizados = 0;
+  selecionados.forEach(function(repo){
+    var id = "gh-" + slug(repo.full_name);
+    var existente = dados.apps.find(function(a){ return a.id === id || (a.origem && a.origem.github === repo.full_name); });
+    var nome = existente ? existente.nome : ghNomeBonito(repo.name);
+    if (!existente && dados.apps.some(function(a){ return a.nome.toLowerCase() === nome.toLowerCase(); }))
+      nome = nome + " (" + repo.owner.login + ")";
+    var app = {
+      id: existente ? existente.id : id,
+      nome: nome,
+      desc: repo.description || (existente ? existente.desc : "Sistema publicado no GitHub de " + repo.owner.login + "."),
+      icone: existente ? existente.icone : (repo.apk ? "🤖" : "🌐"),
+      versao: repo.versaoRelease || (existente ? existente.versao : ""),
+      android: repo.apk || (existente ? existente.android : ""),
+      iphone: existente ? existente.iphone : "",
+      windows: repo.windows || (existente ? existente.windows : ""),
+      web: repo.site || repo.html_url,
+      ativo: existente ? existente.ativo : true,
+      dest: existente ? existente.dest : false,
+      origem: { tipo: "github", github: repo.full_name, privado: !!repo.private, importadoEm: Date.now() },
+      atualizadoEm: Date.now()
+    };
+    if (existente) { dados.apps[dados.apps.indexOf(existente)] = app; atualizados++; }
+    else { dados.apps.push(app); novos++; }
+    dados.lapides = (dados.lapides || []).filter(function(l){ return l.id !== app.id; });
+  });
+  marcarPendenteESincronizar();
+  fecharModal("modalGitHub");
+  toast("🐙 Importado do GitHub: " + novos + " novo(s), " + atualizados + " atualizado(s)");
+}
+$("btnGitHub").addEventListener("click", function(){
+  if (!admin) { toast("Entre como administrador primeiro"); return; }
+  $("ghToken").value = sessionStorage.getItem("mk-links-gh-token") || "";
+  abrirModal("modalGitHub");
+});
+$("btnBuscarGitHub").addEventListener("click", ghBuscarConta);
+$("ghConta").addEventListener("keydown", function(ev){ if (ev.key === "Enter") ghBuscarConta(); });
+$("ghFiltro").addEventListener("input", ghRender);
+$("ghTipo").addEventListener("change", ghRender);
+$("ghLista").addEventListener("change", function(ev){
+  var caixa = ev.target.closest("input[data-gh-repo]"); if (!caixa) return;
+  var repo = ghRepos.find(function(r){ return r.full_name === caixa.dataset.ghRepo; });
+  if (repo) repo.selecionado = caixa.checked;
+});
+$("btnGhSelecionarUteis").addEventListener("click", function(){
+  ghRepos.forEach(function(r){ r.selecionado = !!(r.site || r.apk || r.windows); }); ghRender();
+});
+$("btnGhLimparSelecao").addEventListener("click", function(){
+  ghRepos.forEach(function(r){ r.selecionado = false; }); ghRender();
+});
+$("btnLimparToken").addEventListener("click", function(){
+  $("ghToken").value = ""; sessionStorage.removeItem("mk-links-gh-token");
+  $("ghStatus").textContent = "Token apagado desta aba.";
+});
+$("btnImportarGitHub").addEventListener("click", ghImportar);
+
 if (Number(localStorage.getItem(LS_ADMIN) || 0) > Date.now()) admin = true;
 aplicarAdmin();
 sincronizar(false);
