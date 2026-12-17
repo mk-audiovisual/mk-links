@@ -1,6 +1,6 @@
 // MK Aplicativos — Service Worker v7
 // Desenvolvido por Claudinho Maceió
-var CACHE = "mk-links-v9";
+var CACHE = "mk-links-v10";
 var ARQUIVOS = ["./","./index.html","mk-face-auth.js","./manifest.json","./qrcode.min.js","./tutorial-mk-links.mp4","./icons/icon-192.png","./icons/icon-512.png","./icons/icon-maskable-512.png","./icons/icon-180.png"];
 self.addEventListener("install", function(e){
   e.waitUntil(caches.open(CACHE).then(function(c){ return c.addAll(ARQUIVOS); }).then(function(){ return self.skipWaiting(); }));
