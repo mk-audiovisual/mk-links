@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>MK Aplicativos v7 — Links, downloads e gerador</title>
+<title>MK Aplicativos v8 — Links, downloads e gerador</title>
 <meta name="description" content="Todos os sistemas da MK num lugar só: buscar no GitHub, cadastrar manualmente, baixar direto e criar APK Android, instalador Windows e iPhone instalável a partir de um link.">
 <meta name="theme-color" content="#000000">
 <link rel="manifest" href="manifest.json">
@@ -100,7 +100,7 @@ select{width:100%;padding:12px;border-radius:12px;border:1px solid #3a3a3a;backg
 <header>
   <img class="logo" src="icons/icon-192.png" alt="MK">
   <h1>MK Aplicativos</h1>
-  <span class="selo">v7</span>
+  <span class="selo">v8</span>
   <div class="sp"></div>
   <button class="btn-ghost" id="btnTutorial" type="button">▶ Aprenda comigo</button>
   <button class="btn-ouro" id="btnAdmin" type="button">🔐 Administrador</button>
@@ -1007,5 +1007,10 @@ if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(
 })();
 (function(){function mostrar(criar){document.getElementById("abaApps").style.display=criar?"none":"";document.getElementById("abaCriar").style.display=criar?"":"none";document.getElementById("abaAppsBtn").classList.toggle("on",!criar);document.getElementById("abaCriarBtn").classList.toggle("on",criar);if(location.hash!==(criar?"#criar":"#aplicativos"))history.replaceState(null,"",criar?"#criar":"#aplicativos")}document.getElementById("abaAppsBtn").onclick=function(){mostrar(false)};document.getElementById("abaCriarBtn").onclick=function(){mostrar(true)};var b=document.getElementById("btnCriarApp");if(b)b.onclick=function(){mostrar(true);window.scrollTo({top:0,behavior:"smooth"})};if(location.hash==="#criar")mostrar(true);})();
 </script>
+<script>/* Trava da Central: lê sistemas.travado codigo mk-links; offline usa último estado; só o administrador libera na Central */
+(function(){var SB_URL="https://pxgseazqbdsiqinrosio.supabase.co",SB_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InB4Z3NlYXpxYmRzaXFpbnJvc2lvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY5MTMwNzksImV4cCI6MjExMjQ4OTA3OX0.D00byY4-gl_cq_DErYjOj2E335kQTkjDSz4e8VXgTPo";
+function mostra(){if(document.getElementById("travaCentral"))return;var d=document.createElement("div");d.id="travaCentral";d.style.cssText="position:fixed;inset:0;background:#111;color:#fff;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:24px;font-family:sans-serif";d.innerHTML="<div style='font-size:54px'>⛔</div><b style='font-size:22px'>Sistema travado</b><span>O administrador travou o MK Aplicativos na Central.<br>Ninguém consegue abrir até ele destravar.</span>";document.body.appendChild(d);}
+try{if(localStorage.getItem("mk-links-travado")==="1")mostra();}catch(e){}
+fetch(SB_URL+"/rest/v1/sistemas?codigo=eq.mk-links&select=travado",{headers:{apikey:SB_KEY,Authorization:"Bearer "+SB_KEY}}).then(function(r){return r.json();}).then(function(a){var t=!!(a&&a[0]&&a[0].travado);try{localStorage.setItem("mk-links-travado",t?"1":"0");}catch(e){}if(t)mostra();else{var d=document.getElementById("travaCentral");if(d)d.remove();}}).catch(function(){});})();</script>
 </body>
 </html>
